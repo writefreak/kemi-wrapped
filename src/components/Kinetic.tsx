@@ -19,7 +19,7 @@ export function Words({
         <span
           key={`${word}-${i}`}
           aria-hidden="true"
-          className="-my-[0.08em] inline-block overflow-hidden px-[0.02em] align-bottom"
+          className="mr-[0.22em] -my-[0.08em] inline-block overflow-hidden px-[0.02em] align-bottom"
         >
           <motion.span
             className="inline-block origin-bottom-left"
@@ -34,6 +34,7 @@ export function Words({
     </span>
   );
 }
+
 const rings = [
   "size-[22rem] border border-violet/10 bg-violet/5",
   "size-[18.5rem] border border-violet/15 bg-violet/5",
@@ -41,6 +42,7 @@ const rings = [
   "size-[11.5rem] border border-violet/25 bg-violet/10",
   "size-[8rem] border border-violet/30 bg-violet/15",
 ];
+
 export function Burst({ className }: { className: string }) {
   return (
     <div

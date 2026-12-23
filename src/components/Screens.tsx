@@ -244,7 +244,7 @@ export function ShowedUp() {
       <motion.p
         variants={item}
         transition={{ delay: 2.4 }}
-        className="mx-auto mt-16 max-w-72 text-lg leading-relaxed"
+        className="mx-auto mt-10 max-w-72 text-sm leading-relaxed"
       >
         {story.showedUp.sentence}
       </motion.p>
