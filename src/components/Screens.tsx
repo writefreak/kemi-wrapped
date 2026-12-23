@@ -1,24 +1,200 @@
 "use client";
+
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { story, type Moment } from "@/data/story";
 import { Counter } from "./Counter";
-import { Burst, Confetti, Words } from "./Kinetic";
+import { Confetti, Words } from "./Kinetic";
 import { PhotoMoment } from "./PhotoMoment";
 import { item, StoryCard } from "./StoryCard";
 
 const primary = "min-h-14 rounded-full px-8 text-lg font-semibold";
 
-export function Opening({ onBegin }: { onBegin: () => void }) {
+const rings = [
+  "size-64 bg-orange/65",
+  "size-52 bg-pink/70",
+  "size-40 bg-lime/75",
+  "size-28 bg-lilac/80",
+];
+
+function Burst({ className }: { className: string }) {
   return (
-    <StoryCard className="on-dark justify-end text-white">
-      <Burst className="top-[22%] right-8" />
-      <h1 className="relative font-display text-[6.5rem] leading-[0.82] font-extrabold tracking-tighter">
-        <Words text={story.title} />
-      </h1>
-      <motion.p variants={item} className="relative mt-6 mb-8 max-w-72 text-lg leading-relaxed">{story.opening}</motion.p>
-      <motion.button variants={item} whileTap={{ scale: 0.96 }} type="button" onClick={onBegin} className={`${primary} relative bg-lime text-plum`}>Tap to begin</motion.button>
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute flex size-0 items-center justify-center ${className}`}
+    >
+      {rings.map((ring, i) => (
+        <motion.span
+          key={ring}
+          className={`absolute shrink-0 rounded-[30%] ${ring}`}
+          initial={{ scale: 0, rotate: -120 }}
+          animate={{ scale: 1, rotate: i * 14 }}
+          transition={{
+            type: "spring",
+            bounce: 0,
+            duration: 1.6,
+            delay: 0.2 + i * 0.1,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+const OPENING_GALLERY: Pick<Moment, "id" | "image" | "alt">[] = [
+  {
+    id: "gallery-1",
+    image:
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80",
+    alt: "Warm evening gathering with friends",
+  },
+  {
+    id: "gallery-2",
+    image:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+    alt: "Friends sharing a laugh outdoors",
+  },
+  {
+    id: "gallery-3",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    alt: "Quiet shoreline at dusk",
+  },
+  {
+    id: "gallery-4",
+    image:
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80",
+    alt: "Friends laughing together at sunset",
+  },
+  {
+    id: "gallery-5",
+    image:
+      "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80",
+    alt: "Warm portrait filled with light",
+  },
+];
+
+function InfiniteGallery() {
+  const loopItems = [...OPENING_GALLERY, ...OPENING_GALLERY];
+
+  return (
+    <div
+      className="relative -mx-7 my-5 overflow-hidden mask-[linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]"
+      aria-label="Photo gallery"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <style>{`
+        @keyframes kemi-marquee {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .kemi-marquee-track {
+          display: flex;
+          flex-wrap: nowrap;
+          width: max-content;
+          animation: kemi-marquee 22s linear infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .kemi-marquee-track {
+            animation: none;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+      `}</style>
+      <div className="kemi-marquee-track gap-2 px-3.5">
+        {loopItems.map((photo, i) => (
+          <div
+            key={`${photo.id}-${i}`}
+            className="relative h-[222px] w-[9.5rem] shrink-0 overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#160626] shadow-[0_18px_36px_-18px_rgba(12,3,24,0.75)]"
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              fill
+              sizes="160px"
+              className="object-cover"
+              priority={i < 3}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#160626]/45 via-transparent to-transparent" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Opening({
+  onBegin,
+  muted = true,
+  onToggleMute = () => {},
+}: {
+  onBegin: () => void;
+  muted?: boolean;
+  onToggleMute?: () => void;
+}) {
+  return (
+    <StoryCard className="on-dark flex flex-col justify-end overflow-hidden text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#160626]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, #140424 0%, #2e0f4f 52%, #19072d 100%)",
+          }}
+        />
+        <div
+          className="absolute -top-28 left-1/2 h-88 w-136 -translate-x-1/2 rounded-full opacity-75"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 35%, rgba(91, 33, 182, 0.55), rgba(46, 15, 79, 0.25) 60%, transparent 78%)",
+          }}
+        />
+        <Burst className="top-6 right-4 opacity-85" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#120320]/85 via-plum/30 to-transparent" />
+        <svg
+          className="absolute inset-0 size-full opacity-[0.12] mix-blend-overlay"
+          aria-hidden="true"
+        >
+          <filter id="opening-noise">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.85"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#opening-noise)" />
+        </svg>
+      </div>
+
+      <div className="relative min-w-0">
+        <motion.p
+          variants={item}
+          className="mt-4 max-w-72 px-[0.02em] text-[20px] leading-relaxed"
+        >
+          Hello, Welcome to
+        </motion.p>
+        <h1 className="font-display text-[92px] leading-[0.86] font-extrabold tracking-tighter sm:text-[5.25rem]">
+          <Words text={story.title} />
+        </h1>
+
+        <InfiniteGallery />
+
+        <motion.button
+          variants={item}
+          whileTap={{ scale: 0.96 }}
+          type="button"
+          onClick={onBegin}
+          className={`${primary} w-full bg-white text-violet`}
+        >
+          Tap to begin
+        </motion.button>
+      </div>
     </StoryCard>
   );
 }
@@ -26,12 +202,25 @@ export function Opening({ onBegin }: { onBegin: () => void }) {
 export function TimeTogether() {
   return (
     <StoryCard className="justify-center">
-      <h2 className="font-display text-4xl leading-none font-bold"><Words text="This year, we spent about" /></h2>
+      <h2 className="font-display text-4xl leading-none font-bold">
+        <Words text="This year, we spent about" />
+      </h2>
       <div className="-mx-7 my-6 -rotate-6 bg-plum py-3 text-center text-orange">
-        <Counter to={story.hours.total} className="font-display text-[10rem] leading-none font-extrabold tracking-tighter" />
+        <Counter
+          to={story.hours.total}
+          className="font-display text-[10rem] leading-none font-extrabold tracking-tighter"
+        />
       </div>
-      <p className="text-right font-display text-5xl leading-none font-extrabold"><Words text="hours together." delay={1.2} /></p>
-      <motion.p variants={item} transition={{ delay: 1.8 }} className="mt-10 text-lg leading-relaxed font-medium">{story.hours.sentence}</motion.p>
+      <p className="text-right font-display text-5xl leading-none font-extrabold">
+        <Words text="hours together." delay={1.2} />
+      </p>
+      <motion.p
+        variants={item}
+        transition={{ delay: 1.8 }}
+        className="mt-10 text-lg leading-relaxed font-medium"
+      >
+        {story.hours.sentence}
+      </motion.p>
     </StoryCard>
   );
 }
@@ -39,33 +228,67 @@ export function TimeTogether() {
 export function ShowedUp() {
   return (
     <StoryCard className="on-dark justify-center text-center text-white">
-      <motion.div initial={{ scale: 0.3, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", bounce: 0, duration: 1.8, delay: 0.3 }}>
-        <Counter to={story.showedUp.total} className="font-display text-[11.5rem] leading-none font-extrabold tracking-tighter text-lime" />
+      <motion.div
+        initial={{ scale: 0.3, rotate: -12 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", bounce: 0, duration: 1.8, delay: 0.3 }}
+      >
+        <Counter
+          to={story.showedUp.total}
+          className="font-display text-[11.5rem] leading-none font-extrabold tracking-tighter text-lime"
+        />
       </motion.div>
-      <h2 className="mt-4 font-display text-4xl leading-tight font-bold"><Words text={story.showedUp.label} delay={1.4} /></h2>
-      <motion.p variants={item} transition={{ delay: 2.4 }} className="mx-auto mt-16 max-w-72 text-lg leading-relaxed">{story.showedUp.sentence}</motion.p>
+      <h2 className="mt-4 font-display text-4xl leading-tight font-bold">
+        <Words text={story.showedUp.label} delay={1.4} />
+      </h2>
+      <motion.p
+        variants={item}
+        transition={{ delay: 2.4 }}
+        className="mx-auto mt-16 max-w-72 text-lg leading-relaxed"
+      >
+        {story.showedUp.sentence}
+      </motion.p>
     </StoryCard>
   );
 }
 
-const rankColours = ["bg-violet text-white", "bg-plum text-white", "bg-pink", "bg-orange", "bg-white"];
+const rankColours = [
+  "bg-violet text-white",
+  "bg-plum text-white",
+  "bg-pink",
+  "bg-orange",
+  "bg-white",
+];
 
 export function Traits() {
   return (
     <StoryCard className="overflow-y-auto">
-      <h2 className="mb-5 font-display text-4xl leading-none font-extrabold"><Words text="Your top five, according to me" /></h2>
+      <h2 className="mb-5 font-display text-4xl leading-none font-extrabold">
+        <Words text="Your top five, according to me" />
+      </h2>
       <ol className="space-y-2">
         {story.traits.map((trait, i) => (
           <motion.li
             key={trait.name}
             initial={{ x: i % 2 ? "110%" : "-110%" }}
             animate={{ x: 0 }}
-            transition={{ type: "spring", bounce: 0, duration: 0.9, delay: 0.8 + (story.traits.length - 1 - i) * 0.4 }}
+            transition={{
+              type: "spring",
+              bounce: 0,
+              duration: 0.9,
+              delay: 0.8 + (story.traits.length - 1 - i) * 0.4,
+            }}
             className={`flex items-center gap-4 rounded-2xl px-4 ${i === 0 ? "py-5" : "py-2.5"} ${rankColours[i % rankColours.length]}`}
           >
-            <span className="font-display text-5xl font-extrabold">{i + 1}</span>
+            <span className="font-display text-5xl font-extrabold">
+              {i + 1}
+            </span>
             <div>
-              <h3 className={`font-display leading-none font-bold ${i === 0 ? "text-4xl" : "text-2xl"}`}>{trait.name}</h3>
+              <h3
+                className={`font-display leading-none font-bold ${i === 0 ? "text-4xl" : "text-2xl"}`}
+              >
+                {trait.name}
+              </h3>
               <p className="mt-1 text-sm leading-snug">{trait.reason}</p>
             </div>
           </motion.li>
@@ -81,11 +304,23 @@ export function Moments() {
 
   return (
     <div className="h-full">
-      <div ref={scroller} className="h-full overflow-y-auto px-6 pt-[calc(env(safe-area-inset-top)+4.5rem)] pb-32">
-        <h2 className="mb-6 font-display text-5xl leading-none font-extrabold"><Words text="Moments I am keeping" /></h2>
+      <div
+        ref={scroller}
+        className="h-full overflow-y-auto px-6 pt-[calc(env(safe-area-inset-top)+4.5rem)] pb-32"
+      >
+        <h2 className="mb-6 font-display text-5xl leading-none font-extrabold">
+          <Words text="Moments I am keeping" />
+        </h2>
         <div className="space-y-24">
           {story.moments.map((moment, i) => (
-            <PhotoMoment key={moment.id} moment={moment} container={scroller} index={i} total={story.moments.length} onOpen={() => setOpen(moment)} />
+            <PhotoMoment
+              key={moment.id}
+              moment={moment}
+              container={scroller}
+              index={i}
+              total={story.moments.length}
+              onOpen={() => setOpen(moment)}
+            />
           ))}
         </div>
       </div>
@@ -102,11 +337,27 @@ export function Moments() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <motion.div layoutId={`photo-${open.id}`} className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <Image src={open.image} alt={open.alt} fill sizes="(min-width: 640px) 358px, 95vw" className="object-cover" />
+            <motion.div
+              layoutId={`photo-${open.id}`}
+              className="relative aspect-[4/5] overflow-hidden rounded-3xl"
+            >
+              <Image
+                src={open.image}
+                alt={open.alt}
+                fill
+                sizes="(min-width: 640px) 358px, 95vw"
+                className="object-cover"
+              />
             </motion.div>
             <p className="mt-6 text-lg leading-relaxed">{open.caption}</p>
-            <button type="button" autoFocus onClick={() => setOpen(null)} className={`${primary} mt-6 bg-white text-plum`}>Close photo</button>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setOpen(null)}
+              className={`${primary} mt-6 bg-white text-plum`}
+            >
+              Close photo
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -114,22 +365,48 @@ export function Moments() {
   );
 }
 
-const noteColours = ["bg-white -rotate-2", "bg-lime rotate-2", "bg-pink -rotate-1", "bg-orange rotate-1"];
+const noteColours = [
+  "bg-white -rotate-2",
+  "bg-lime rotate-2",
+  "bg-pink -rotate-1",
+  "bg-orange rotate-1",
+];
 
-export function ThankYou({ revealed, onReveal }: { revealed: number; onReveal: () => void }) {
+export function ThankYou({
+  revealed,
+  onReveal,
+}: {
+  revealed: number;
+  onReveal: () => void;
+}) {
   const more = revealed < story.thanks.length;
   return (
     <StoryCard className="overflow-y-auto">
-      <h2 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tight"><Words text="Thank you for staying" /></h2>
+      <h2 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tight">
+        <Words text="Thank you for staying" />
+      </h2>
       <ul aria-live="polite" className="mt-8 space-y-2">
         {story.thanks.slice(0, revealed).map((line, i) => (
-          <motion.li key={line} initial={{ scale: 1.6, y: -60, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ type: "spring", bounce: 0, duration: 0.6 }}>
-            <p className={`rounded-xl px-5 py-3 leading-snug font-semibold shadow-lg shadow-plum/15 ${noteColours[i % noteColours.length]}`}>{line}</p>
+          <motion.li
+            key={line}
+            initial={{ scale: 1.6, y: -60, opacity: 0 }}
+            animate={{ scale: 1, y: 0, opacity: 1 }}
+            transition={{ type: "spring", bounce: 0, duration: 0.6 }}
+          >
+            <p
+              className={`rounded-xl px-5 py-3 leading-snug font-semibold shadow-lg shadow-plum/15 ${noteColours[i % noteColours.length]}`}
+            >
+              {line}
+            </p>
           </motion.li>
         ))}
       </ul>
       {more && (
-        <button type="button" onClick={onReveal} className={`${primary} mt-auto shrink-0 bg-plum text-white`}>
+        <button
+          type="button"
+          onClick={onReveal}
+          className={`${primary} mt-auto shrink-0 bg-plum text-white`}
+        >
           {revealed === 0 ? "Tap to read why" : "Tap for one more"}
         </button>
       )}
@@ -138,7 +415,10 @@ export function ThankYou({ revealed, onReveal }: { revealed: number; onReveal: (
 }
 
 export function Closing({ onReplay }: { onReplay: () => void }) {
-  const date = new Date(`${story.birthday}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  const date = new Date(`${story.birthday}T12:00:00`).toLocaleDateString(
+    "en-GB",
+    { day: "numeric", month: "long" },
+  );
   return (
     <StoryCard className="on-dark justify-center">
       <Confetti />
@@ -148,7 +428,9 @@ export function Closing({ onReplay }: { onReplay: () => void }) {
         transition={{ type: "spring", bounce: 0, duration: 1.4, delay: 0.3 }}
         className="rounded-t-[10rem] rounded-b-3xl bg-cream px-6 pt-20 pb-8 text-center shadow-2xl shadow-plum/40"
       >
-        <h2 className="font-display text-6xl leading-[0.9] font-extrabold text-violet"><Words text={`Happy birthday, ${story.name}`} delay={0.9} /></h2>
+        <h2 className="font-display text-6xl leading-[0.9] font-extrabold text-violet">
+          <Words text={`Happy birthday, ${story.name}`} delay={0.9} />
+        </h2>
         <p className="mt-6 text-lg leading-relaxed">{story.closing}</p>
         <p className="mt-6 font-display text-lg font-bold">
           {story.fullName}
@@ -156,7 +438,15 @@ export function Closing({ onReplay }: { onReplay: () => void }) {
           <time dateTime={story.birthday}>{date}</time>
         </p>
       </motion.div>
-      <motion.button variants={item} whileTap={{ scale: 0.96 }} type="button" onClick={onReplay} className={`${primary} mt-8 bg-lime text-plum`}>Replay your year</motion.button>
+      <motion.button
+        variants={item}
+        whileTap={{ scale: 0.96 }}
+        type="button"
+        onClick={onReplay}
+        className={`${primary} mt-8 bg-lime text-plum`}
+      >
+        Replay your year
+      </motion.button>
     </StoryCard>
   );
 }

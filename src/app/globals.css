@@ -1,20 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-plum: #2a1748;
-  --color-violet: #6d33c9;
-  --color-lilac: #e9ddfb;
-  --color-apricot: #ffc48f;
-  --color-cream: #fbf6ee;
-  --color-rose: #fbe3dc;
+  --color-plum: #2e0f4f;
+  --color-violet: #5b21b6;
+  --color-lilac: #a9c4f5; /* periwinkle blue: thank you */
+  --color-apricot: #f6b8d0;
+  --color-cream: #fffaf5; /* ivory: letter */
+  --color-rose: #f8edff;
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --color-lime: #d8f26a;
-  --color-pink: #ff9ccf;
-  --color-orange: #ff9e5e;
+  --color-lime: #b5e3cc; /* soft jade: top five, 365 number */
+  --color-pink: #f2a7c3; /* rose: moments */
+  --color-orange: #ff9580; /* coral: hours together */
   --font-sans: "Figtree Variable", system-ui, sans-serif;
 }
 
-html { color-scheme: light; }
-body { @apply bg-lilac font-sans text-plum antialiased overscroll-none overflow-x-hidden; }
-:focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
-.on-dark :focus-visible { outline-color: var(--color-apricot); }
+html {
+  color-scheme: light;
+}
+body {
+  @apply bg-cream font-sans text-plum antialiased overscroll-none overflow-x-hidden;
+}
+:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-apricot);
+}
