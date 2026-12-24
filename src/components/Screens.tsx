@@ -42,6 +42,56 @@ function Burst({ className }: { className: string }) {
   );
 }
 
+function BackgroundSquiggles({ idPrefix }: { idPrefix: string }) {
+  return (
+    <svg
+      viewBox="0 0 430 844"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 size-full opacity-35"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path
+        d="M -28 118 C 36 86, 78 164, 146 128 C 204 98, 248 156, 304 126"
+        stroke="rgba(216, 180, 254, 0.22)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 110 318 C 176 286, 224 364, 294 326 C 358 292, 404 352, 464 316"
+        stroke="rgba(242, 167, 195, 0.16)"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+      />
+      <path
+        d="M -42 544 C 28 508, 92 586, 166 544 C 232 508, 286 574, 358 538"
+        stroke="rgba(181, 227, 204, 0.13)"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 152 718 C 218 688, 272 752, 342 714 C 392 688, 428 730, 462 708"
+        stroke="rgba(255, 149, 128, 0.14)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <defs>
+        <linearGradient
+          id={`${idPrefix}-squiggle-fade`}
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="1"
+        >
+          <stop offset="0%" stopColor="white" stopOpacity="0.4" />
+          <stop offset="55%" stopColor="white" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="white" stopOpacity="0.2" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 const OPENING_GALLERY: Pick<Moment, "id" | "image" | "alt">[] = [
   {
     id: "gallery-1",
@@ -154,6 +204,7 @@ export function Opening({
               "radial-gradient(ellipse at 50% 35%, rgba(91, 33, 182, 0.55), rgba(46, 15, 79, 0.25) 60%, transparent 78%)",
           }}
         />
+        <BackgroundSquiggles idPrefix="opening" />
         <Burst className="top-6 right-4 opacity-85" />
         <div className="absolute inset-0 bg-linear-to-t from-[#120320]/85 via-plum/30 to-transparent" />
         <svg
@@ -205,7 +256,7 @@ export function TimeTogether() {
       <h2 className="font-display text-4xl leading-none font-bold">
         <Words text="This year, we spent about" />
       </h2>
-      <div className="-mx-7 my-6 -rotate-6 bg-plum py-3 text-center text-orange">
+      <div className="-mx-7 my-6 -rotate-6 bg-plum py-3 text-center text-purple-300">
         <Counter
           to={story.hours.total}
           className="font-display text-[10rem] leading-none font-extrabold tracking-tighter"
@@ -217,7 +268,7 @@ export function TimeTogether() {
       <motion.p
         variants={item}
         transition={{ delay: 1.8 }}
-        className="mt-10 text-lg leading-relaxed font-medium"
+        className="mt-10 text-[20px] leading-relaxed font-medium"
       >
         {story.hours.sentence}
       </motion.p>
@@ -227,24 +278,61 @@ export function TimeTogether() {
 
 export function ShowedUp() {
   return (
-    <StoryCard className="on-dark justify-center text-center text-white">
+    <StoryCard className="on-dark justify-center overflow-hidden text-center text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#160626]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, #140424 0%, #2e0f4f 52%, #19072d 100%)",
+          }}
+        />
+        <div
+          className="absolute -top-28 left-1/2 h-88 w-136 -translate-x-1/2 rounded-full opacity-75"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 35%, rgba(91, 33, 182, 0.55), rgba(46, 15, 79, 0.25) 60%, transparent 78%)",
+          }}
+        />
+        <BackgroundSquiggles idPrefix="showed-up" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#120320]/85 via-plum/30 to-transparent" />
+        <svg
+          className="absolute inset-0 size-full opacity-[0.12] mix-blend-overlay"
+          aria-hidden="true"
+        >
+          <filter id="showed-up-noise">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.85"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#showed-up-noise)" />
+        </svg>
+      </div>
+
       <motion.div
+        className="relative"
         initial={{ scale: 0.3, rotate: -12 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", bounce: 0, duration: 1.8, delay: 0.3 }}
       >
         <Counter
           to={story.showedUp.total}
-          className="font-display text-[11.5rem] leading-none font-extrabold tracking-tighter text-lime"
+          className="font-display text-[11.5rem] leading-none font-extrabold tracking-tighter text-white"
         />
       </motion.div>
-      <h2 className="mt-4 font-display text-4xl leading-tight font-bold">
+      <h2 className="relative mt-4 font-display text-4xl leading-tight font-bold">
         <Words text={story.showedUp.label} delay={1.4} />
       </h2>
       <motion.p
         variants={item}
         transition={{ delay: 2.4 }}
-        className="mx-auto mt-10 max-w-72 text-sm leading-relaxed"
+        className="relative mx-auto mt-10 max-w-72 text-sm leading-relaxed"
       >
         {story.showedUp.sentence}
       </motion.p>

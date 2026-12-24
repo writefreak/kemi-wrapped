@@ -38,14 +38,14 @@ export const story: Story = {
   name: "KEMI",
   fullName: "Oluwakemisola Esther Amuleya",
   title: "Kemi’s Year",
-  birthday: "2027-01-01", // REPLACE: her birthday, YYYY-MM-DD
+  birthday: "2027-01-23", // REPLACE: her birthday, YYYY-MM-DD
   song: "/song.mp3", // REPLACE: add public/song.mp3, or set to null
   opening:
     "I made this for you, so that you can see your year the way it looked from where I was standing.",
   hours: {
     total: 480, // REPLACE: your estimate
     sentence:
-      "Some of those hours were loud and silly and some were very quiet, and I am grateful that I got to spend every one of them with you.",
+      "Some of those hours were loud and silly, some were very quiet, but I'm grateful that I got to spend them with you.",
   },
   showedUp: {
     total: 365,

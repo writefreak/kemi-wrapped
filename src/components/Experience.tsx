@@ -26,7 +26,7 @@ const screens = [
 
 const backgrounds: Record<(typeof screens)[number], string> = {
   opening: "bg-white",
-  time: "bg-orange",
+  time: "bg-white",
   showedUp: "bg-violet",
   traits: "bg-lime",
   moments: "bg-pink",
