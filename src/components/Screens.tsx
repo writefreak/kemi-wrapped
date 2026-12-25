@@ -331,6 +331,10 @@ export function BirthdayGreeting({ onOpenGift }: { onOpenGift: () => void }) {
         <h1 className="mt-1 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-6xl">
           <Words text={`Happy birthday, ${story.name}`} />
         </h1>
+        <p className="mt-3 max-w-72 text-sm leading-relaxed text-white/80">
+          Today marks a new beginning for you and while we celebrate that, click
+          anywhere to see your past year in a prismatic retrospect.
+        </p>
         <AutoBirthdayCardSlider />
         {/* <button
           data-no-nav
