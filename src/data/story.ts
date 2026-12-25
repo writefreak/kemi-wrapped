@@ -45,7 +45,7 @@ export const story: Story = {
   },
   showedUp: {
     total: 365,
-    label: "times YOU showed up for me",
+    label: "days YOU showed up for me",
     sentence:
       "Inside this number are the messages, the check-ins and the patient listening, and all the ordinary days when knowing you were there made it easier for me to keep going.",
   },
