@@ -328,10 +328,14 @@ export function BirthdayGreeting({ onOpenGift }: { onOpenGift: () => void }) {
         <p className="mt-2 max-w-72 px-[0.02em] text-[19px] leading-relaxed">
           {story.closing}
         </p>
-        <h1 className="mt-1 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-6xl">
+        {/* <h1 className="mt-1 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-6xl">
+          <Words text={`Happy birthday, Babe`} />
+        </h1> */}
+
+        <h1 className="mt-1 font-display text-[clamp(2.75rem,12vw,3.75rem)] leading-[0.9] font-extrabold tracking-tight">
           <Words text={`Happy birthday, Babe`} />
         </h1>
-        <p className="mt-3 max-w-72 text-sm leading-relaxed text-white/80">
+        <p className="mt-2.5 max-w-72 text-sm leading-relaxed text-white/80">
           Today marks a new beginning for you and while we celebrate that, click
           anywhere to see your past year in a prismatic retrospect.
         </p>
@@ -358,26 +362,25 @@ export function TimeTogether() {
       <h2 className="font-display text-4xl leading-none font-bold">
         <Words text="This year, we spent about" />
       </h2>
-      <div className="-mx-7 my-6 -rotate-6 bg-plum py-3 text-center text-purple-300">
+      <div className="-mx-7 my-4 -rotate-6 bg-plum py-2.5 text-center text-purple-300">
         <Counter
           to={story.hours.total}
-          className="font-display text-[10rem] leading-none font-extrabold tracking-tighter"
+          className="font-display text-[clamp(7.5rem,34vw,10rem)] leading-none font-extrabold tracking-tighter"
         />
       </div>
-      <p className="text-right font-display text-5xl leading-none font-extrabold">
+      <p className="text-right font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-extrabold">
         <Words text="special moments together." delay={1.2} />
       </p>
       <motion.p
         variants={item}
         transition={{ delay: 1.8 }}
-        className="mt-10 text-sm leading-relaxed font-medium"
+        className="mt-6 text-sm leading-relaxed font-medium"
       >
         {story.hours.sentence}
       </motion.p>
     </StoryCard>
   );
 }
-
 export function ShowedUp() {
   return (
     <StoryCard className="on-dark justify-center overflow-hidden text-center text-white">
@@ -425,16 +428,16 @@ export function ShowedUp() {
       >
         <Counter
           to={story.showedUp.total}
-          className="font-display text-[11.5rem] leading-none font-extrabold tracking-tighter text-white"
+          className="font-display text-[clamp(5.75rem,29vw,11.5rem)] leading-none font-extrabold tracking-tighter text-white"
         />
       </motion.div>
-      <h2 className="relative mt-4 font-display text-4xl leading-tight font-bold">
+      <h2 className="relative mt-3 font-display text-[clamp(1.85rem,8vw,2.25rem)] leading-tight font-bold">
         <Words text={story.showedUp.label} delay={1.4} />
       </h2>
       <motion.p
         variants={item}
         transition={{ delay: 2.4 }}
-        className="relative mx-auto mt-10 max-w-72 text-sm leading-relaxed"
+        className="relative mx-auto mt-6 max-w-72 text-sm leading-relaxed"
       >
         {story.showedUp.sentence}
       </motion.p>
@@ -577,10 +580,10 @@ export function ThankYou({
   const more = revealed < story.thanks.length;
   return (
     <StoryCard className="overflow-y-auto">
-      <h2 className="font-display text-6xl leading-[0.9] font-extrabold tracking-tight">
+      <h2 className="font-display text-[clamp(2.75rem,13vw,3.75rem)] leading-[0.9] font-extrabold tracking-tight">
         <Words text="Thank you for staying" />
       </h2>
-      <ul aria-live="polite" className="mt-8 space-y-2">
+      <ul aria-live="polite" className="mt-5 space-y-2">
         {story.thanks.slice(0, revealed).map((line, i) => (
           <motion.li
             key={line}
@@ -680,7 +683,7 @@ function CountdownTunnel({ onComplete }: { onComplete: () => void }) {
         initial={{ scale: 0.55, y: 18, rotate: 3 }}
         animate={{ scale: 1.08, y: 0, rotate: 0 }}
         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-        className="relative font-display text-[8.5rem] leading-none font-extrabold tracking-tighter text-white sm:text-[11rem]"
+        className="relative font-display text-[clamp(5.5rem,28vw,11rem)] leading-none font-extrabold tracking-tighter text-white"
       >
         {count}
       </motion.div>
@@ -779,7 +782,7 @@ export function BirthdayGift({ onReplay }: { onReplay: () => void }) {
 
   return (
     <>
-      <StoryCard className="on-dark flex flex-col justify-between overflow-hidden bg-[#160626] text-white">
+      <StoryCard className="on-dark flex flex-col justify-center gap-5 overflow-hidden bg-[#160626] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden bg-[#160626]"
@@ -819,10 +822,10 @@ export function BirthdayGift({ onReplay }: { onReplay: () => void }) {
         {tunnelDone && <RichConfetti />}
 
         <div className="relative z-10">
-          <h2 className="font-display text-5xl leading-[0.94] font-extrabold tracking-tight">
+          <h2 className="font-display text-[clamp(2.25rem,10vw,3rem)] leading-[0.94] font-extrabold tracking-tight">
             <Words text="A special birthday gift" />
           </h2>
-          <p className="mt-3 max-w-72 text-sm leading-relaxed text-white/80">
+          <p className="mt-2.5 max-w-72 text-sm leading-relaxed text-white/80">
             A curated Spotify playlist for you.
           </p>
         </div>
@@ -836,9 +839,9 @@ export function BirthdayGift({ onReplay }: { onReplay: () => void }) {
               : { y: 40, scale: 0.92, opacity: 0 }
           }
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 my-auto overflow-hidden rounded-[1.75rem] border border-white/15 bg-plum/90 shadow-[0_22px_50px_rgba(0,0,0,0.45)]"
+          className="relative z-10 max-h-[44dvh] overflow-hidden rounded-[1.75rem] border border-white/15 bg-plum/90 shadow-[0_22px_50px_rgba(0,0,0,0.45)]"
         >
-          <div className="relative aspect-square w-full overflow-hidden">
+          <div className="relative aspect-square max-h-[44dvh] w-full overflow-hidden">
             <Image
               src={SPOTIFY_PLAYLIST.cover}
               alt={SPOTIFY_PLAYLIST.alt}
@@ -860,7 +863,7 @@ export function BirthdayGift({ onReplay }: { onReplay: () => void }) {
           </div>
         </motion.div>
 
-        <div className="relative z-10 flex flex-col gap-2.5">
+        <div className="relative z-10 flex flex-col gap-2">
           <motion.a
             data-no-nav
             href={SPOTIFY_PLAYLIST.url}

@@ -1,5 +1,10 @@
 import { Experience } from "@/components/Experience";
+import { MobileOnlyGate } from "@/components/mobile-gate";
 
 export default function Page() {
-  return <Experience />;
+  return (
+    <MobileOnlyGate>
+      <Experience />
+    </MobileOnlyGate>
+  );
 }
