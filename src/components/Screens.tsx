@@ -63,7 +63,7 @@ const SPOTIFY_PLAYLIST = {
   subtitle: "Curated on Spotify",
   cover: "/play.jpg",
   alt: "Spotify playlist cover for Kemi",
-  url: "https://open.spotify.com/playlist/REPLACE_WITH_YOUR_PLAYLIST_ID",
+  url: "https://open.spotify.com/playlist/3iojAXmPFfGjryHQjcQX0Y?si=5458719201a84e64",
 };
 
 function InfiniteGallery() {
@@ -329,7 +329,7 @@ export function BirthdayGreeting({ onOpenGift }: { onOpenGift: () => void }) {
           {story.closing}
         </p>
         <h1 className="mt-1 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-6xl">
-          <Words text={`Happy birthday, ${story.name}`} />
+          <Words text={`Happy birthday, Babe`} />
         </h1>
         <p className="mt-3 max-w-72 text-sm leading-relaxed text-white/80">
           Today marks a new beginning for you and while we celebrate that, click
