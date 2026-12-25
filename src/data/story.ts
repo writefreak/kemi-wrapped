@@ -39,7 +39,7 @@ export const story: Story = {
   fullName: "Oluwakemisola Esther Amuleya",
   title: "Kemi’s Year",
   birthday: "2027-01-23", // REPLACE: her birthday, YYYY-MM-DD
-  song: "/song.mp3", // REPLACE: add public/song.mp3, or set to null
+  song: "/myoasis.mp3", // REPLACE: add public/song.mp3, or set to null
   opening:
     "I made this for you, so that you can see your year the way it looked from where I was standing.",
   hours: {
