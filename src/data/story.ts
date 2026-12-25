@@ -28,7 +28,7 @@ export interface Story {
     signOff: string;
     from: string;
   };
-  closing: string;
+  closing?: string;
 }
 
 const unsplash = (id: string) =>
@@ -45,7 +45,7 @@ export const story: Story = {
   hours: {
     total: 480, // REPLACE: your estimate
     sentence:
-      "Some of those hours were loud and silly, some were very quiet, but I'm grateful that I got to spend them with you.",
+      "Well I'm not sure of the numbers but some of those hours were loud and silly, some were very quiet, but I'm grateful that I got to spend them with you.",
   },
   showedUp: {
     total: 365,
@@ -78,7 +78,7 @@ export const story: Story = {
     {
       name: "Generous",
       reason:
-        "You gave your time and attention freely, and you never once made it feel like a debt.",
+        "You gave your resources, time and attention freely, and you never once made it feel like a debt.",
     },
   ],
   // REPLACE: your photos (for local files use "/photos/name.jpg") and captions
@@ -117,18 +117,17 @@ export const story: Story = {
     "You never made me feel like I was too much.",
   ],
   letter: {
-    greeting: "Dear Kemi,",
+    greeting: "Hey Babe,",
     paragraphs: [
-      "I have wanted to say this properly for a while, and your birthday feels like the right time to slow down and do it.",
-      "There were stretches when I was not easy to reach and did not have much to give back. You stayed anyway. You did not ask me to explain everything before you would be kind to me, and you did not treat my worst days as the whole of who I am.",
+      "Today's your day and I'm using this medium to appreciate God for planting you in my life.",
+      "You're one of the best persons in my life. You've shown me real grace and love as a friend.",
+      "There were stretches when I wasn't easy to reach and didn't have much to give back. You stayed anyway and never asked me to explain everything before being kind to me, and you didn't treat my worst days as the whole of who I am.",
       "When the depression was heavy, your presence helped more than I knew how to tell you then. You never made me feel like too much. I could be honest with you and still expect to find you there afterwards.",
-      "I want you to know that this changed something for me. I understand friendship better because of how you have practised it: consistently, gently and without keeping score. I am a better friend for having had you as an example.",
-      "I also hope you let yourself be looked after in the same way. On the days when you are the one who is tired, you do not have to be steady for me. I would be glad to sit beside you.",
-      "Happy birthday, Kemi. My life is better because you are in it, and I am so thankful that I get to know you.",
+      "I want you to know that this changed something for me. I understand friendship better because of how you have practised it consistently, gently and without keeping score. I'm a better friend because you've always been a good example.",
+      "I also hope you let yourself be looked after in the same way. On the days when you're the one who is tired, you don't have to be steady for me because I'd be glad to sit beside you.",
+      "Happy birthday, Oluwakemisola. You're truly rare gem and I'm so thankful that I got to know you.",
     ],
     signOff: "With love and gratitude,",
     from: "Tage",
   },
-  closing:
-    "I hope this new year of your life is as kind to you as you have been to me.",
 };

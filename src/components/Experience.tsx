@@ -1,10 +1,11 @@
 "use client";
-import { useCallback, useRef, useState } from "react";
+import { MotionConfig } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { story } from "@/data/story";
 import { LetterSection } from "./LetterSection";
 import {
-  Closing,
-  Moments,
+  BirthdayGift,
+  BirthdayGreeting,
   Opening,
   ShowedUp,
   ThankYou,
@@ -15,24 +16,24 @@ import { StoryShell } from "./StoryShell";
 
 const screens = [
   "opening",
+  "birthday",
   "time",
   "showedUp",
   "traits",
-  "moments",
   "thanks",
   "letter",
-  "closing",
+  "gift",
 ] as const;
 
 const backgrounds: Record<(typeof screens)[number], string> = {
   opening: "bg-white",
+  birthday: "bg-violet",
   time: "bg-white",
   showedUp: "bg-violet",
-  traits: "bg-lime",
-  moments: "bg-pink",
+  traits: "bg-[#e6d9ff]",
   thanks: "bg-lilac",
   letter: "bg-cream",
-  closing: "bg-violet",
+  gift: "bg-violet",
 };
 
 function SoundIconButton({
@@ -95,9 +96,14 @@ export function Experience() {
   const [revealed, setRevealed] = useState(0);
   const [muted, setMuted] = useState(true);
   const [hasSong, setHasSong] = useState(story.song !== null);
+  const [sessionKey, setSessionKey] = useState(0);
   const audio = useRef<HTMLAudioElement>(null);
   const screen = screens[index];
   const holding = screen === "thanks" && revealed < story.thanks.length;
+
+  useEffect(() => {
+    setSessionKey((k) => k + 1);
+  }, []);
 
   const next = useCallback(() => {
     if (holding) setRevealed((n) => n + 1);
@@ -112,40 +118,52 @@ export function Experience() {
     setIndex(1);
   };
 
+  const openGift = useCallback(() => {
+    const giftIndex = screens.indexOf("gift");
+    if (giftIndex !== -1) setIndex(giftIndex);
+  }, []);
+
   const replay = () => {
     setRevealed(0);
     setIndex(0);
+    setSessionKey((k) => k + 1);
     if (audio.current) audio.current.currentTime = 0;
   };
 
   const toggleSound = () => {
-    if (muted) play();
-    setMuted(!muted);
+    setMuted((prev) => {
+      const nextMuted = !prev;
+      if (!nextMuted) play();
+      return nextMuted;
+    });
   };
 
   const render = () => {
+    const key = `${screen}-${sessionKey}`;
     switch (screen) {
       case "opening":
-        return <Opening onBegin={begin} />;
+        return <Opening key={key} onBegin={begin} />;
+      case "birthday":
+        return <BirthdayGreeting key={key} onOpenGift={openGift} />;
       case "time":
-        return <TimeTogether />;
+        return <TimeTogether key={key} />;
       case "showedUp":
-        return <ShowedUp />;
+        return <ShowedUp key={key} />;
       case "traits":
-        return <Traits />;
-      case "moments":
-        return <Moments />;
+        return <Traits key={key} />;
       case "thanks":
-        return <ThankYou revealed={revealed} onReveal={next} />;
+        return <ThankYou key={key} revealed={revealed} onReveal={next} />;
       case "letter":
-        return <LetterSection letter={story.letter} onContinue={next} />;
-      case "closing":
-        return <Closing onReplay={replay} />;
+        return (
+          <LetterSection key={key} letter={story.letter} onContinue={next} />
+        );
+      case "gift":
+        return <BirthdayGift key={key} onReplay={replay} />;
     }
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {story.song && (
         <audio
           ref={audio}
@@ -175,6 +193,6 @@ export function Experience() {
       >
         {render()}
       </StoryShell>
-    </>
+    </MotionConfig>
   );
 }

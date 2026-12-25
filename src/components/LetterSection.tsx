@@ -4,7 +4,13 @@ import { useRef, type MouseEvent } from "react";
 import type { Story } from "@/data/story";
 import { RevealText } from "./RevealText";
 
-export function LetterSection({ letter, onContinue }: { letter: Story["letter"]; onContinue: () => void }) {
+export function LetterSection({
+  letter,
+  onContinue,
+}: {
+  letter: Story["letter"];
+  onContinue: () => void;
+}) {
   const scroller = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -13,8 +19,12 @@ export function LetterSection({ letter, onContinue }: { letter: Story["letter"];
     const box = scroller.current;
     if (!box || (event.target as HTMLElement).closest("button")) return;
     const line = box.getBoundingClientRect().top + box.clientHeight * 0.45;
-    const next = [...box.querySelectorAll("p")].find((p) => p.getBoundingClientRect().top > line);
-    const top = next ? next.getBoundingClientRect().top - line + box.clientHeight * 0.2 : box.clientHeight / 2;
+    const next = [...box.querySelectorAll("p")].find(
+      (p) => p.getBoundingClientRect().top > line,
+    );
+    const top = next
+      ? next.getBoundingClientRect().top - line + box.clientHeight * 0.2
+      : box.clientHeight / 2;
     box.scrollBy({ top, behavior: reduced ? "auto" : "smooth" });
   };
 
@@ -34,8 +44,12 @@ export function LetterSection({ letter, onContinue }: { letter: Story["letter"];
         ))}
         <RevealText className="whitespace-pre-line font-display text-2xl">{`${letter.signOff}\n${letter.from}`}</RevealText>
       </div>
-      <button type="button" onClick={onContinue} className="mt-16 min-h-12 rounded-full bg-violet px-7 font-semibold text-white">
-        Open your birthday card
+      <button
+        type="button"
+        onClick={onContinue}
+        className="mt-16 min-h-12 rounded-full bg-violet px-7 font-semibold text-white"
+      >
+        See your birthday gift
       </button>
     </div>
   );
